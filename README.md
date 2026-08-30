@@ -15,6 +15,11 @@ The exception to this are the Terms of Service and Privacy Policy which are base
 ## Why?
 
 The contents here used to be hosted on our [Main Website](https://github.com/Yellow-Dog-Man/Resonite-Website) but this was difficult to edit and manage.
+Now for a policy update to occur, it must be done here and PR'ed or committed, that will then automatically deploy it.
+
+### Community PRs
+
+We won't be accepting community PRs at the moment.
 
 ## Attributions
 
