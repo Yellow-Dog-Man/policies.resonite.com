@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cookie Policy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/dark.css">
+    <meta charset="utf-8">
+</head>
+
+<body>
+    <header>
+        <img src="/assets/images/resonite.png" />
+    </header>
+    <nav>
+        <a href="https://resonite.com">Home</a> | <a href="index.html">Policies Page</a>
+    </nav>
+
+    <h1 id="ユーザー生成コンテンツにおける詳細なaiタグ付け">ユーザー生成コンテンツにおける詳細なAIタグ付け</h1>
+    <p>本ドキュメントは、<a
+            href="UserContentAI_Policy.html">ユーザーコンテンツに関する生成AI開示ポリシー</a>の補足文書です。<code>AI_GeneratedContent</code>コンポーネントの詳細なタグ付けオプションの使い方を説明します。
+    </p>
+    <p>AIポリシーに記載のとおり、詳細なタグ付けは<strong>完全に任意</strong>であり、AIポリシーの遵守に必須ではありません。ただし、使用する場合は、実際の使用状況を漏れなく正確に反映する必要があります。</p>
+    <p>詳細な情報を記載しておくと、次のような利点があります。</p>
+    <ul>
+        <li>より多くのユーザーにコンテンツが表示されるようになります。</li>
+        <li>「注目」掲載の対象として検討されやすくなります。</li>
+        <li>生成AI技術が実際にどう使われたのかを、他のユーザーがより理解しやすくなります。</li>
+    </ul>
+    <h2 id="詳細なタグ付けを行わない場合">詳細なタグ付けを行わない場合</h2>
+    <p>詳細なタグ付け情報が未設定の項目がある場合、ユーザーコンテンツフィルターはその項目を最も高い使用レベルと見なし、フィルターで非表示にします。</p>
+    <p>デフォルト設定の<code>AI_GeneratedContent</code>コンポーネントは一般的なAIタグを適用するため、ユーザーがフィルターを有効にしている場合、コンテンツは<strong>常にフィルターで非表示になります</strong>。
+    </p>
+    <p>追加の詳細情報を記載することで、その使用レベルを許容する設定にしているユーザーのフィルターを通過し、コンテンツが表示されるようになります。</p>
+    <h3 id="スロット割合">スロット割合</h3>
+    <p>使用状況を詳しく伝える最も簡単な方法は、コンテンツのスロットのうち生成AIの影響を受けている割合を示すことです。この値を手動で計算する必要はなく、アイテムやワールドを保存する際に自動で算出されます。</p>
+    <p>この割合が正しく算出されるようにするには、以下の条件を満たす必要があります。</p>
+    <ul>
+        <li><code>TagScope</code>の値を<code>Global</code>から<code>ChildHierarchy</code>へ切り替えること</li>
+        <li>生成AIの影響を受けるすべての対象スロットの**ルート（最上位）**にタグが配置されていること
+            <ul>
+                <li>言い換えると、生成AIを使って制作されたコンテンツはすべて、このスコープを設定した<code>AI_GeneratedContent</code>コンポーネントの<strong>配下</strong>に収める必要があります。
+                </li>
+                <li>コンテンツ内には<code>AI_GeneratedContent</code>コンポーネントをいくつでも配置できます。AI関連コンテンツをきれいに分離して配置するほど、算出される割合の精度が高まります。
+                </li>
+                <li>ユーザーが制御できないResonite管理下のスロットは、この対象から除外されます。</li>
+            </ul>
+        </li>
+        <li>保存対象のスロット内に、<code>TagScope</code>が<code>Global</code>に設定された<code>AI_GeneratedContent</code>コンポーネントが一つも存在しないこと
+        </li>
+    </ul>
+    <p><strong>推奨：</strong> 実際の制作では、管理をシンプルにするため、生成AIを使ってアイテムを作る際にルートへタグを配置しておくことをおすすめします。</p>
+    <p>コンテンツを保存する際、Resoniteは<code>AI_GeneratedContent</code>コンポーネント配下のスロット数とそれ以外のスロット数を集計し、最終的な割合を算出します。なお、コンポーネントが一つも付与されていないスロットはこの集計から除外されます。
+    </p>
+    <p>このフィルターの目的は、コンテンツ全体のうちおおよそどの程度が生成AIで制作されているかを把握できるようにすることです。例えば、大半は生成AIを使わずに制作し、一部のオブジェクトにのみAIを使用したワールドであれば、タグ付けされているのはスロットのごく一部であることが示され、どの程度AIが使われているかの曖昧さを解消できます。具体的なパーセンテージの意味合いはコンテンツの内容によって異なることも踏まえ、体験したいコンテンツに応じて各ユーザーが自身で上限を設定できるようにしています。
+    </p>
+    <p>コンテンツのフィルター処理では、この項目が最優先で評価されます。他のフィルター条件を満たさない場合でも、ユーザーが設定した割合を下回っていればコンテンツはフィルターを通過します。</p>
+    <p>さらに、このフィルターは<strong>他の詳細情報が一切入力されていなくても機能する</strong>ため、きめ細かなフィルター対応を行う上で最も手軽な方法です。</p>
+    <h4 id="スロットの正確なタグ付け">スロットの正確なタグ付け</h4>
+    <p>上記のようにスコープを指定したAIタグを使用する場合は、<strong>タグ付けされたスロットの外部に生成AIコンテンツが一切存在しないこと</strong>が重要です。</p>
+    <p>タグ付けされたスロットの外部に生成AIコンテンツがあるとの報告を受けた際は、タグ付けの修正をお願いすることがあります。</p>
+    <h3 id="ai使用状況の詳細設定">AI使用状況の詳細設定</h3>
+    <p>より詳細な情報を提供するための次のステップとして、生成AIの具体的な使用内容を追加できます。スロット割合によるタグ付けを使用しているかどうかにかかわらず、こちらも完全に任意です。</p>
+    <p>フィルター処理の際、スロット割合フィルターを通過できないコンテンツでも、この詳細情報があればフィルターを通過できることがあります。</p>
+    <p>AI使用状況の詳細を設定するには、以下の手順を行ってください。</p>
+    <ul>
+        <li><code>AI_GeneratedContent</code>コンポーネントの<code>UsageDetails</code>リストに新しい項目を追加してください。</li>
+        <li>（任意）<code>ToolName</code>に、使用したツール名やモデル名、その他関連する情報を入力してください。</li>
+        <li>（任意）<code>Description</code>に、生成AI技術をどのように使用したかの説明を入力してください。</li>
+        <li>具体的な用途ごとに、使用状況を正確に設定してください。
+            <ul>
+                <li><code>Translation</code>：翻訳に生成AIを使用した場合はチェックを入れてください。</li>
+                <li><code>LiveInteraction</code>：コンテンツが生成AI機能と連携・やり取りする場合はチェックを入れてください。</li>
+                <li>コンテンツの種類に応じて、最も高い使用レベル（後述）を指定してください。
+                    <ul>
+                        <li><code>TextUsage</code>：ユーザーが読めるテキスト（翻訳は<strong>含みません</strong>）</li>
+                        <li><code>ImageUsage</code>：画像アセット、テクスチャ、スプライト</li>
+                        <li><code>AudioUsage</code>：効果音、環境音、音楽などの音声アセット（動画アセット内の音声トラックは<strong>除外します</strong>）</li>
+                        <li><code>VideoUsage</code>：動画アセット（音声トラックの有無は問いません）</li>
+                        <li><code>ModelUsage</code>：3Dモデル、ポイントクラウド、ガウシアンスプラット、その他これに類するモデルアセット</li>
+                        <li><code>SceneUsage</code>：オブジェクト／シーンの階層および構造（Asset
+                            ProviderやProtoFluxなど、他種別のアセットを表現するためだけに必要となる構造は<strong>除外します</strong>）</li>
+                        <li><code>CodeUsage</code>：AIで生成されたコード（ProtoFluxやWASMなど）</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+    <p>ツールごとに使用状況を分けて記載したい場合は、<code>UsageDetails</code>の項目を複数追加できます。ただし、すべての情報を1つの項目にまとめて記載しても問題ありません。</p>
+    <h4 id="最も高い使用レベル">最も高い使用レベル</h4>
+    <p>コンテンツの使用状況は、生成AIの使われ方に応じて複数のレベルで指定します。使用度合いの低い順に、以下のとおり定義されています。</p>
+    <ul>
+        <li><strong>None</strong>：コンテンツに生成AI機能が一切使用されていない場合</li>
+        <li><strong>Concepts</strong>：スケッチ、コンセプト案、その他の資料を制作のベースとして使用したものの、最終的なコンテンツ自体は人によって制作された場合</li>
+        <li><strong>Modifications</strong>：人が制作した既存のコンテンツをAIで部分的に改変した場合</li>
+        <li><strong>Generation</strong>：コンテンツ全体がAIによって完全に生成された場合</li>
+    </ul>
+    <p>タグ付けを行う際は、最終的なコンテンツに含まれる要素のうち、最も高い使用レベルを指定する必要があります。</p>
+    <p>例：</p>
+    <ul>
+        <li>すべての画像を、AIが生成したスケッチをもとに自身で制作した場合、最も高い使用レベルは<code>Concepts</code>です。</li>
+        <li>自身で制作した画像のうち一部をAIで部分的に改変した場合、最も高い使用レベルは<code>Modifications</code>です。</li>
+        <li>画像のうち一部をAIへのプロンプトで生成した場合、最も高い使用レベルは<code>Generation</code>です。
+            <ul>
+                <li>AIへのプロンプトの形式（テキストか、他の画像かなど）は問いません。</li>
+                <li>生成された画像の一部が残っている限り、後から自身で修正を加えても同様です。</li>
+            </ul>
+        </li>
+    </ul>
+    <p>フィルターを設定する際、ユーザーはどの使用レベルまで通過を許可するかを選びます。</p>
+    <p>例：フィルターの<code>ImageUsage</code>を<code>Modifications</code>に設定しているユーザーには、<code>None</code>、<code>Concepts</code>、<code>Modifications</code>のタグが付いたコンテンツが表示されますが、<code>Generation</code>のタグが付いたコンテンツは表示されません。
+    </p>
+    <p>コンテンツがフィルターを通過するには、含まれるすべての種別が条件を満たす必要があります。</p>
+    <p>例：フィルターの<code>AudioUsage</code>を<code>Generation</code>に、<code>ImageUsage</code>を<code>Modifications</code>に設定しているユーザーには、<code>AudioUsage</code>と<code>ImageUsage</code>の両方が<code>Generation</code>と指定されているコンテンツは<strong>表示されません</strong>。
+    </p>
+    <hr>
+    <p>Translation: Decoy</p>
+    <p>Tools used:</p>
+    <ul>
+        <li>英辞郎 on the WEB by ALC Press Inc. (<a href="https://eow.alc.co.jp/">https://eow.alc.co.jp/</a>)</li>
+        <li>Google Translate Classic (<a href="https://translate.google.com">https://translate.google.com</a>)</li>
+    </ul>
+
+    <footer>
+        <a href="https://resonite.com">Home</a> | <a href="index.html">Policies Page</a>
+        Copyright © Yellow Dog Man Studios S.r.o.
+    </footer>
+</body>
+
+</html>
