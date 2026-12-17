@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cookie Policy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/dark.css">
+    <meta charset="utf-8">
+</head>
+
+<body>
+    <header>
+        <img src="/assets/images/resonite.png" />
+    </header>
+    <nav>
+        <a href="https://resonite.com">Home</a> | <a href="index.html">Policies Page</a>
+    </nav>
+
+    <h1 id="granular-ai-tagging-of-user-generated-content">Granular AI tagging of user generated content</h1>
+    <p>This is an accompanying document for the <a href="UserContentAI_Policy.html">Generative AI disclosure policy for user
+        content</a>, describing how to use the detailed tagging options of
+        <code>AI_GeneratedContent</code> component.</p>
+    <p>As stated in the policy, detailed tagging is <strong>FULLY OPTIONAL</strong> and not required to comply with the
+        policy. However when in use, must fully cover the actual usage.</p>
+    <p>However providing detailed information has a number of benefits:</p>
+    <ul>
+        <li>Content will be visible to more users</li>
+        <li>More content will be considered for featuring</li>
+        <li>Users will be able to better understand how the technology was actually used</li>
+    </ul>
+    <h2 id="what-happens-without-granular-tagging">What happens without granular tagging?</h2>
+    <p>When any granular tagging information is missing, user content filters will assume highest level of usage for
+        given aspect of the content and filter it.</p>
+    <p>Default <code>AI_GeneratedContent</code> component applies generic AI tag, which will <strong>always be
+            filtered</strong> when user has filtering enabled.</p>
+    <p>Additional detail can let the content through user's filters if they indicates that they are fine with given
+        level of usage.</p>
+    <h3 id="hierarchy-percetange">Hierarchy percetange</h3>
+    <p>Easiest way to provide more detail about usage is to indicate how much of the content's hierarchy is affected by
+        use of generative AI. You do not need to calculate this value manually - it will be done automatically when the
+        item/world is saved.</p>
+    <p>To allow this percentage to be calculated, following criteria must apply:</p>
+    <ul>
+        <li>Switch <code>TagScope</code> value from <code>Global</code> to <code>ChildHierarchy</code></li>
+        <li>Ensure the tag is present <strong>on the roots</strong> of all affected hierarchy
+            <ul>
+                <li>In other words, all content made with generative AI must always be <strong>under</strong>
+                    <code>AI_GeneratedContent</code> component with this scope</li>
+                <li>You can place as many <code>AI_GeneratedContent</code> components in the hierarchy - the better the
+                    AI content is separated, the more accurate the calculated percentage can be</li>
+                <li>This excludes any Resonite-managed hierarchies that you don't have control over</li>
+            </ul>
+        </li>
+        <li>There are no instances of <code>AI_GeneratedContent</code> with <code>TagScope</code> set to
+            <code>Global</code> in the saved hierarchy</li>
+    </ul>
+    <p><strong>RECOMMENDATION:</strong> In practice, whenever you make an item with use of generative AI, we recommend
+        putting the tag on its root for simplicity.</p>
+    <p>When saving content (items or worlds), Resonite will calculate number of slots under
+        <code>AI_GeneratedContent</code> component and outside to compute the final ratio. Slots with no components
+        present on them are ignored for this purpose.</p>
+    <p>The goal of this filter is to understand roughly how much content is made with generative AI. E.g. a world made
+        mostly without generative AI with only few objects will show that only small percentage of the hierarchy is
+        tagged, removing ambiguity on the level of use. We understand that meaning of exact % will vary on the content
+        itself, so we will leave it to each user to set their own limits based on the content they want to experience.
+    </p>
+    <p>When filtering content, this aspect takes highest precedence and will allow content through if it's below the
+        percentage set by user, even if it would not pass other filters.</p>
+    <p>Importantly, this filter also works even if <strong>no other detailed information is provided</strong>, making
+        this the easiest way to provide fine grained filtering.</p>
+    <h4 id="ensuring-correct-hierarchy-tagging">Ensuring correct hierarchy tagging</h4>
+    <p>When your content uses scoped AI tag as described above, it's important that <strong>no AI generated content
+            exists outside of the tagged hierarchies</strong>.</p>
+    <p>If we receive a report of AI generated content outside of tagged hierarchy, we may ask you to correct the
+        tagging.</p>
+    <h3 id="detailed-ai-usage">Detailed AI usage</h3>
+    <p>Next step in providing detailed information is to add details on the specific usage of generative AI. This is
+        also fully optional, regardless of whether hierarchy percentage tagging was used or not.</p>
+    <p>During filtering, this information can let content through a filter, even if it would not pass hierarchy
+        percentage filter.</p>
+    <p>To provide detailed AI usage, do following:</p>
+    <ul>
+        <li>On the <code>AI_GeneratedContent</code> add a new entry to <code>UsageDetails</code> list</li>
+        <li>(Optional) Fill out <code>ToolName</code> with the name of the tool(s) / model(s) used or other information
+            you find relevant</li>
+        <li>(Optional) Fill out <code>Description</code> with verbal description on how the technology was used</li>
+        <li>Correctly indicate usage for the specific use:
+            <ul>
+                <li><code>Translation</code> - check if generative AI was used for translation</li>
+                <li><code>LiveInteraction</code> - check if your content interfaces with generative AI functionality
+                </li>
+                <li>Indicate highest level of usage (see below) depending on the type of content:
+                    <ul>
+                        <li><code>TextUsage</code> - user readable text, <strong>NOT</strong> including translation</li>
+                        <li><code>ImageUsage</code> - image assets, textures, sprites</li>
+                        <li><code>AudioUsage</code> - audio assets such as sound effects, ambiance or music,
+                            <strong>EXCLUDING</strong> audio tracks in video assets</li>
+                        <li><code>VideoUsage</code> - video assets (with or without audio track)</li>
+                        <li><code>ModelUsage</code> - 3D models, points clouds, gaussian splats and other analogous
+                            model assets</li>
+                        <li><code>SceneUsage</code> - Object / Scene hierarchy &amp; structure,
+                            <strong>EXCLUDING</strong> usage necessary to simply represent other types e.g. asset
+                            providers and ProtoFlux</li>
+                        <li><code>CodeUsage</code> - generated code, such as ProtoFlux, WASM and so on</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+    <p>You can add multiple instances of <code>UsageDetails</code> if you wish to separate the usage per each tool used.
+        However a single entry with aggregate information is also acceptable.</p>
+    <h4 id="highest-level-of-usage">Highest level of usage</h4>
+    <p>Indicating content usage is done in several levels, depending on how generative AI was used. These are defined as
+        follows, in increasing level of use:</p>
+    <ul>
+        <li><strong>None</strong> - No generative AI functionality was used for the content</li>
+        <li><strong>Concepts</strong> - sketches, concepts, or other materials were used as a basis for the content, but
+            the final content itself was human made</li>
+        <li><strong>Modifications</strong> - when pre-existing human made content was partially modified with AI</li>
+        <li><strong>Generation</strong> - when the entire content is fully generated by AI</li>
+    </ul>
+    <p>While tagging, you need to indicate the highest level usage for any final piece of content present.</p>
+    <p>For example:</p>
+    <ul>
+        <li>If all image assets were made by you based on sketches generated by AI, highest usage level is
+            <code>Concepts</code></li>
+        <li>If you used AI to partially modify some of the image assets you made, highest usage level is
+            <code>Modifications</code></li>
+        <li>If you prompted AI to generate some of the image assets, the highest level is <code>Generation</code>
+            <ul>
+                <li>It does not matter what form the prompt was - whether it was text or other image assets</li>
+                <li>It does not matter if you modify the assets afterwards, as long as parts of the generated image
+                    remain</li>
+            </ul>
+        </li>
+    </ul>
+    <p>When filtering, users indicate which level of usage they want to allow through the filter.</p>
+    <p>E.g. users with filter <code>ImageUsage</code>set to <code>Modifications</code>, will see content tagged with
+        <code>None</code>, <code>Contepts</code> and <code>Modifications</code>, but not <code>Generation</code>.</p>
+    <p>In order to pass through the filter, all types of content must pass.</p>
+    <p>E.g. users with filter <code>AudioUsage</code> set to <code>Generation</code> and <code>ImageUsage</code> set to
+        <code>Modifications</code>, will <strong>NOT</strong> see content that has both <code>AudioUsage</code> and
+        <code>ImageUsage</code> indicated as `Generation.</p>
+
+    <footer>
+        <a href="https://resonite.com">Home</a> | <a href="index.html">Policies Page</a>
+        Copyright © Yellow Dog Man Studios S.r.o.
+    </footer>
+</body>
+
+</html>
